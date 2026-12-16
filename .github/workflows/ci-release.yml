@@ -17,8 +17,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
-        python-version: ["3.10", "3.12"]
+        include:
+          - os: ubuntu-latest
+            python-version: "3.10"
+          - os: ubuntu-latest
+            python-version: "3.12"
+          - os: windows-latest
+            python-version: "3.10"
+          - os: windows-latest
+            python-version: "3.12"
+          - os: macos-latest
+            python-version: "3.12"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -71,18 +80,19 @@ jobs:
           path: dist
 
   build-macos-wheels:
-    name: Build macOS arm64 wheel
+    name: Build macOS universal2 wheel (Apple Silicon + Intel)
     runs-on: macos-latest
     needs: test-rust-and-python
     steps:
       - uses: actions/checkout@v4
       - uses: PyO3/maturin-action@v1
         with:
+          target: universal2-apple-darwin
           command: build
           args: --release --out dist --locked
       - uses: actions/upload-artifact@v4
         with:
-          name: wheels-macos
+          name: wheels-macos-universal2
           path: dist
 
   build-sdist:

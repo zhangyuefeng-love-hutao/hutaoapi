@@ -17,7 +17,7 @@ It ships with **zero Python runtime dependencies**, preserves familiar FastAPI c
 
 ## Core Features
 
-1. **Pure-Rust Kernel & Zero Python Runtime Dependencies**: Single wheel (~2.0–2.2 MB) with no `fastapi`, `starlette`, `uvicorn`, `httptools`, `python-multipart`, or `pydantic` required. Compiles purely in Rust without a C compiler across CPython `3.10–3.14` (`cp310-abi3`) and experimental Free-Threaded No-GIL (`cp314t`).
+1. **Pure-Rust Kernel & Zero Python Runtime Dependencies**: Single wheel for Linux `x86_64`, Windows `x64`, and macOS `universal2` (Apple Silicon + Intel) with no `fastapi`, `starlette`, `uvicorn`, `httptools`, `python-multipart`, or `pydantic` required. Compiles purely in Rust without a C compiler across CPython `3.10–3.14` (`cp310-abi3`) and experimental Free-Threaded No-GIL (`cp314t`).
 2. **Native TLS 1.2/1.3, HTTP/2 & Off-GIL Client**: Server-side `rustls` ALPN `h2`/`http/1.1` negotiation with zero-downtime certificate hot-reload (`--ssl-certfile`, `--ssl-keyfile`, `--ssl-reload`); off-GIL `Client`, `AsyncClient`, and `ServiceClient` supporting HTTPS, redirects, proxies, multipart, cookies, streaming SSE (`iter_sse`/`aiter_sse`), failover, and Rust circuit breakers.
 3. **Dual-Track Ecosystem**:
    - **Track B (Smooth FastAPI Replacement)**: `HutaoAPI`/`FastAPI`, `APIRouter`, `Depends`, `Security`, `BaseModel`/`BaseSettings`/`TypeAdapter`, `UploadFile`, `TestClient`, `status`; automatic zero-copy Pydantic v2 `__pydantic_serializer__.to_json()` bridge (`@field_serializer`, `@model_serializer`, `@computed_field`); opt-in `enable_fastapi_compat()`.

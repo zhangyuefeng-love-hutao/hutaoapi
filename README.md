@@ -18,7 +18,7 @@
 ## 核心特性
 
 ### 1. 纯 Rust 内核与零 Python 运行时依赖
-- **零外部 Python 包依赖**：安装单 wheel（Linux / Windows 约 `2.0–2.2 MB`）即可运行，不依赖 `fastapi`、`starlette`、`uvicorn`、`httptools`、`python-multipart` 或 `pydantic`。
+- **零外部 Python 包依赖**：安装单 wheel（支持 Linux `x86_64`、Windows `x64` 与 macOS `universal2` Apple Silicon + Intel）即可运行，不依赖 `fastapi`、`starlette`、`uvicorn`、`httptools`、`python-multipart` 或 `pydantic`。
 - **零 C 编译器跨平台构建**：底层基于 Tokio + Hyper + Axum + PyO3 + `rustls-rustcrypto` + `ed25519-dalek`，纯 Rust 编译，覆盖 CPython `3.10–3.14`（`cp310-abi3`）与实验性 Free-Threaded No-GIL（`cp314t`）。
 - **原生热路径优化**：SWAR JSON 编解码与键缓存、编译期单遍 `SchemaValidator`、有界流式 multipart 与 O(1) 硬链接 `UploadFile.save_to()`、静态文件安全直通、脱 GIL GZip/CORS/限流/Prometheus `/metrics`/反代头解析与文件监听热重载。
 
