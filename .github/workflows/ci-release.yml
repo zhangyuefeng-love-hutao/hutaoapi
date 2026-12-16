@@ -49,16 +49,19 @@ jobs:
           pytest tests/test_v0250.py -q
 
   build-linux-wheels:
-    name: Build Linux manylinux2014 wheel
+    name: Build Linux manylinux2014 wheels (cp310-abi3 + cp314t)
     runs-on: ubuntu-latest
     needs: test-rust-and-python
     steps:
       - uses: actions/checkout@v4
-      - uses: PyO3/maturin-action@v1
-        with:
-          command: build
-          args: --release --out dist --compatibility manylinux2014 --interpreter /opt/python/cp312-cp312/bin/python --locked
-          manylinux: 2014
+      - name: Build Linux manylinux2014 cp310-abi3 & cp314t wheels
+        run: |
+          mkdir -p dist
+          docker run --rm -v "${{ github.workspace }}:/io" -w /io --entrypoint bash ghcr.io/pyo3/maturin -c "
+            set -e
+            maturin build --release --compatibility manylinux2014 --interpreter /opt/python/cp312-cp312/bin/python --out /io/dist --locked
+            maturin build --release --compatibility manylinux2014 --interpreter /opt/python/cp314-cp314t/bin/python --no-default-features --features ws,gzip,watcher,tls,http2 --out /io/dist --locked
+          "
       - uses: actions/upload-artifact@v4
         with:
           name: wheels-linux
