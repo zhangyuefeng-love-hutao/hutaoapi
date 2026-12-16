@@ -4,7 +4,7 @@ from importlib import import_module as _import_module
 from importlib.machinery import ModuleSpec as _ModuleSpec
 import sys as _sys
 
-__version__ = "0.25.2"
+__version__ = "0.25.3"
 
 from .rust import (
     APIRoute,

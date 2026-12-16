@@ -2,6 +2,11 @@
 
 > [简体中文（默认）](../../CHANGELOG.md) | **English** | [Home](README.md)
 
+## [0.25.3] - 2026-12-16
+
+### Changed
+- Updated all PyPI project URLs and documentation links to the new GitHub repository `https://github.com/zhangyuefeng-love-hutao/hutaoapi`.
+
 ## [0.25.2] - 2026-12-16
 
 ### Added

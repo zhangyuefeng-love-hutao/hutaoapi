@@ -4,6 +4,11 @@
 
 所有值得关注的变更都将记录在本文件中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与语义化版本规范。
 
+## [0.25.3] - 2026-12-16
+
+### Changed
+- 更新全部 PyPI 元数据链接与文档地址至新 GitHub 仓库 `https://github.com/zhangyuefeng-love-hutao/hutaoapi`。
+
 ## [0.25.2] - 2026-12-16
 
 ### Added
