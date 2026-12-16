@@ -1,0 +1,71 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "hutaoapi"
+version = "0.25.1"
+description = "An independent Rust-backed HTTP, WebSocket, TLS/HTTP2, and API framework for Python with FastAPI-compatible ergonomics and zero Python runtime dependencies"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "张越峰 (Zhang Yuefeng)" },
+]
+keywords = [
+    "http",
+    "http2",
+    "tls",
+    "api",
+    "rust",
+    "fastapi",
+    "websocket",
+    "sse",
+    "high-performance",
+    "zero-dependency",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: AsyncIO",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Rust",
+    "Topic :: Internet :: WWW/HTTP :: HTTP Servers",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/zyf178/hutaoapi"
+Repository = "https://github.com/zyf178/hutaoapi"
+Documentation = "https://github.com/zyf178/hutaoapi#readme"
+Issues = "https://github.com/zyf178/hutaoapi/issues"
+Changelog = "https://github.com/zyf178/hutaoapi/blob/main/CHANGELOG.md"
+
+[project.scripts]
+hutaoapi = "hutaoapi.__main__:main"
+
+[project.optional-dependencies]
+pydantic = ["pydantic>=2,<3"]
+test = ["pytest>=8,<9", "pydantic>=2,<3", "websockets>=13,<17", "openapi-spec-validator>=0.7,<0.9"]
+dev = ["maturin>=1.9,<2", "pytest>=8,<9", "pydantic>=2,<3", "websockets>=13,<17", "openapi-spec-validator>=0.7,<0.9"]
+
+[tool.maturin]
+python-source = "python"
+module-name = "hutaoapi.rust._native"
+locked = true
+strip = true
+exclude = ["**/__pycache__/**", "**/*.pyc", "**/*.pyo"]
+
+[tool.maturin.sbom]
+rust = false

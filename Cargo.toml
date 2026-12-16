@@ -1,0 +1,77 @@
+[package]
+name = "hutaoapi"
+version = "0.25.1"
+edition = "2021"
+rust-version = "1.85"
+
+[lib]
+name = "_native"
+crate-type = ["cdylib"]
+
+[features]
+default = ["ws", "gzip", "watcher", "abi3", "tls", "http2"]
+abi3 = ["pyo3/abi3-py310"]
+ws = ["axum/ws"]
+gzip = ["dep:flate2"]
+watcher = []
+http2 = ["axum/http2", "hyper/http2", "hyper-util/http2", "hyper-util/server-auto"]
+tls = [
+    "dep:rustls",
+    "dep:rustls-pemfile",
+    "dep:rustls-rustcrypto",
+    "dep:tokio-rustls",
+    "dep:webpki-roots",
+]
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+flate2 = { version = "1", default-features = false, features = ["rust_backend"], optional = true }
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+http-body-util = "0.1"
+httpdate = "1"
+hyper = { version = "1", default-features = false, features = ["http1", "server"] }
+hyper-util = { version = "0.1", default-features = false, features = ["tokio", "server", "http1"] }
+itoa = "1"
+multer = { version = "3.1", default-features = false }
+matchit = { version = "0.8.4", default-features = false }
+ryu = "1"
+socket2 = { version = "0.6", features = ["all"] }
+tempfile = { version = "3.20", default-features = false }
+regex-lite = { version = "0.1.9", default-features = false, features = ["std", "string"] }
+pyo3 = { version = "0.27", features = ["extension-module", "generate-import-lib"] }
+tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+tower = { version = "0.5", default-features = false, features = ["make", "util"] }
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12", "logging"], optional = true }
+rustls-pemfile = { version = "2.2", optional = true }
+rustls-rustcrypto = { version = "0.1.0-pre.0", optional = true }
+tokio-rustls = { version = "0.26", default-features = false, features = ["tls12", "logging"], optional = true }
+webpki-roots = { version = "1.0", optional = true }
+ed25519-dalek = { version = "3.0.0", default-features = false, features = ["fast"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+
+# Keep the request loop optimized for speed while reducing optional protocol code.
+[profile.release.package.tungstenite]
+opt-level = "z"
+
+[profile.release.package.miniz_oxide]
+opt-level = "z"
+
+[profile.release.package.multer]
+opt-level = "z"
+
+[profile.release.package.regex-lite]
+opt-level = "z"
+
+[profile.release.package.flate2]
+opt-level = "z"
+
+[profile.release.package.tempfile]
+opt-level = "z"

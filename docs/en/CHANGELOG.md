@@ -1,0 +1,22 @@
+# Changelog
+
+> [简体中文（默认）](../../CHANGELOG.md) | **English** | [Home](README.md)
+
+## [0.25.1] - 2026-12-16
+
+### Changed
+- Upgraded PyPI & GitHub open-source documentation to full bilingual Chinese (default) + English, added MIT `LICENSE`, author metadata (`张越峰`), `[project.urls]`, and Python 3.14 classifier.
+- Added source distribution (`sdist`) alongside cross-platform wheels, verified with `twine check --strict`.
+- Added Operations & FastAPI Replacement Specification, Zero-to-Production Tutorial, and Compatibility Matrix.
+
+## [0.25.0] - 2026-12-16
+
+### Added
+- Pure-Rust TLS 1.2/1.3 & HTTP/2 server (`rustls` + `rustls-rustcrypto` + ALPN `h2`/`http/1.1` + `--ssl-reload`).
+- Off-GIL `Client`, `AsyncClient`, and `ServiceClient` (HTTPS, redirects, proxies, multipart, cookies, streaming SSE, failover + circuit breaker).
+- Zero-alloc `DoneAwaitable`, reusable `NativeWaiter`, `DirectSocket.recv_batch()`, and `NativeLoopCore` (`ws@1` 1.13× and `ws@64` 1.03× faster than FastAPI+`uvloop`).
+- Zero-copy Pydantic v2 serializer hook bridge + Starlette datastructures + opt-in `enable_fastapi_compat()`.
+- Native ecosystem: `realtime`, `resilience`, `tasks`, `auth`, `telemetry`, offline bilingual `studio`, and CLI `gen-ts`/`doctor`/`bench`.
+
+### Fixed
+- Fixed `/docs` Copy cURL failure on non-HTTPS/HTTP origins via universal `copyText()` fallback (`navigator.clipboard` → off-screen `<textarea>` `execCommand("copy")` → `window.prompt`) and shell escaping.
