@@ -46,11 +46,11 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/zyf178/hutaoapi"
-Repository = "https://github.com/zyf178/hutaoapi"
-Documentation = "https://github.com/zyf178/hutaoapi#readme"
-Issues = "https://github.com/zyf178/hutaoapi/issues"
-Changelog = "https://github.com/zyf178/hutaoapi/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/zhangyuefeng-love-hutao/hutaoapi"
+Repository = "https://github.com/zhangyuefeng-love-hutao/hutaoapi"
+Documentation = "https://github.com/zhangyuefeng-love-hutao/hutaoapi#readme"
+Issues = "https://github.com/zhangyuefeng-love-hutao/hutaoapi/issues"
+Changelog = "https://github.com/zhangyuefeng-love-hutao/hutaoapi/blob/main/CHANGELOG.md"
 
 [project.scripts]
 hutaoapi = "hutaoapi.__main__:main"

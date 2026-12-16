@@ -1,17 +1,17 @@
 # HutaoAPI
 
-> **简体中文（默认）** | [English](https://github.com/zyf178/hutaoapi/blob/main/docs/en/README.md)
+> **简体中文（默认）** | [English](https://github.com/zhangyuefeng-love-hutao/hutaoapi/blob/main/docs/en/README.md)
 
 [![PyPI version](https://img.shields.io/pypi/v/hutaoapi.svg)](https://pypi.org/project/hutaoapi/)
 [![Python versions](https://img.shields.io/pypi/pyversions/hutaoapi.svg)](https://pypi.org/project/hutaoapi/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/zyf178/hutaoapi/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/zhangyuefeng-love-hutao/hutaoapi/blob/main/LICENSE)
 
 **HutaoAPI** 是一个独立的 **Rust + Python** 混合架构 HTTP、WebSocket、TLS/HTTP2 与 API 框架。  
 框架基础安装 **零 Python 运行时依赖**，保留开发者熟悉的 FastAPI 核心编程模型，并将网络 I/O、路由解析、JSON 编解码、参数校验、文件流式落盘、TLS 终结、WebSocket 广播与高频治理原语下沉至纯 Rust 内核。
 
 > **开源定位声明（严格边界）**  
 > HutaoAPI 的目标是作为 **FastAPI + Uvicorn + Starlette 栈的独立、低内存、高性能替代方案**，并提供一套不背负历史包袱的原生 Rust 生态（客户端、缓存、任务队列、Ed25519 鉴权、实时通道与可观测性）。  
-> 对于强依赖第三方 FastAPI/Starlette 扩展的项目，框架提供按需启用的 `enable_fastapi_compat()` 与零拷贝 Pydantic v2 桥接，并在 [兼容性与能力边界矩阵](https://github.com/zyf178/hutaoapi/blob/main/COMPATIBILITY_MATRIX.md) 中如实列出全部支持项与限制。
+> 对于强依赖第三方 FastAPI/Starlette 扩展的项目，框架提供按需启用的 `enable_fastapi_compat()` 与零拷贝 Pydantic v2 桥接，并在 [兼容性与能力边界矩阵](https://github.com/zhangyuefeng-love-hutao/hutaoapi/blob/main/COMPATIBILITY_MATRIX.md) 中如实列出全部支持项与限制。
 
 ---
 
@@ -119,12 +119,12 @@ hutaoapi run main:app --host 0.0.0.0 --port 8443 --workers 4 \
 
 | 文档 | 中文（默认） | English |
 | --- | --- | --- |
-| 工程操作与 FastAPI 替代规范 | [OPERATIONS_SPEC.md](https://github.com/zyf178/hutaoapi/blob/main/OPERATIONS_SPEC.md) | [docs/en/OPERATIONS_SPEC.md](https://github.com/zyf178/hutaoapi/blob/main/docs/en/OPERATIONS_SPEC.md) |
-| 从零到生产完整实战教程 | [TUTORIAL.md](https://github.com/zyf178/hutaoapi/blob/main/TUTORIAL.md) | [docs/en/TUTORIAL.md](https://github.com/zyf178/hutaoapi/blob/main/docs/en/TUTORIAL.md) |
-| FastAPI / Starlette 兼容性矩阵 | [COMPATIBILITY_MATRIX.md](https://github.com/zyf178/hutaoapi/blob/main/COMPATIBILITY_MATRIX.md) | [docs/en/COMPATIBILITY_MATRIX.md](https://github.com/zyf178/hutaoapi/blob/main/docs/en/COMPATIBILITY_MATRIX.md) |
-| 变更日志 | [CHANGELOG.md](https://github.com/zyf178/hutaoapi/blob/main/CHANGELOG.md) | [docs/en/CHANGELOG.md](https://github.com/zyf178/hutaoapi/blob/main/docs/en/CHANGELOG.md) |
-| 贡献指南 | [CONTRIBUTING.md](https://github.com/zyf178/hutaoapi/blob/main/CONTRIBUTING.md) | [docs/en/CONTRIBUTING.md](https://github.com/zyf178/hutaoapi/blob/main/docs/en/CONTRIBUTING.md) |
-| 安全策略 | [SECURITY.md](https://github.com/zyf178/hutaoapi/blob/main/SECURITY.md) | [docs/en/SECURITY.md](https://github.com/zyf178/hutaoapi/blob/main/docs/en/SECURITY.md) |
+| 工程操作与 FastAPI 替代规范 | [OPERATIONS_SPEC.md](https://github.com/zhangyuefeng-love-hutao/hutaoapi/blob/main/OPERATIONS_SPEC.md) | [docs/en/OPERATIONS_SPEC.md](https://github.com/zhangyuefeng-love-hutao/hutaoapi/blob/main/docs/en/OPERATIONS_SPEC.md) |
+| 从零到生产完整实战教程 | [TUTORIAL.md](https://github.com/zhangyuefeng-love-hutao/hutaoapi/blob/main/TUTORIAL.md) | [docs/en/TUTORIAL.md](https://github.com/zhangyuefeng-love-hutao/hutaoapi/blob/main/docs/en/TUTORIAL.md) |
+| FastAPI / Starlette 兼容性矩阵 | [COMPATIBILITY_MATRIX.md](https://github.com/zhangyuefeng-love-hutao/hutaoapi/blob/main/COMPATIBILITY_MATRIX.md) | [docs/en/COMPATIBILITY_MATRIX.md](https://github.com/zhangyuefeng-love-hutao/hutaoapi/blob/main/docs/en/COMPATIBILITY_MATRIX.md) |
+| 变更日志 | [CHANGELOG.md](https://github.com/zhangyuefeng-love-hutao/hutaoapi/blob/main/CHANGELOG.md) | [docs/en/CHANGELOG.md](https://github.com/zhangyuefeng-love-hutao/hutaoapi/blob/main/docs/en/CHANGELOG.md) |
+| 贡献指南 | [CONTRIBUTING.md](https://github.com/zhangyuefeng-love-hutao/hutaoapi/blob/main/CONTRIBUTING.md) | [docs/en/CONTRIBUTING.md](https://github.com/zhangyuefeng-love-hutao/hutaoapi/blob/main/docs/en/CONTRIBUTING.md) |
+| 安全策略 | [SECURITY.md](https://github.com/zhangyuefeng-love-hutao/hutaoapi/blob/main/SECURITY.md) | [docs/en/SECURITY.md](https://github.com/zhangyuefeng-love-hutao/hutaoapi/blob/main/docs/en/SECURITY.md) |
 
 ---
 
@@ -143,4 +143,4 @@ pytest tests/test_v0250.py -q
 
 ## License
 
-MIT License — Copyright (c) 2026 张越峰 (Zhang Yuefeng)，详见 [LICENSE](https://github.com/zyf178/hutaoapi/blob/main/LICENSE)。
+MIT License — Copyright (c) 2026 张越峰 (Zhang Yuefeng)，详见 [LICENSE](https://github.com/zhangyuefeng-love-hutao/hutaoapi/blob/main/LICENSE)。
