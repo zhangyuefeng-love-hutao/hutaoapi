@@ -2,6 +2,15 @@
 
 > [简体中文（默认）](../../CHANGELOG.md) | **English** | [Home](README.md)
 
+## [0.25.2] - 2026-12-16
+
+### Added
+- **macOS `universal2` prebuilt wheel**: Added single-wheel support for both Apple Silicon (`arm64`) and Intel (`x86_64`) Macs along with `macos-latest` CI test verification.
+- **Automated multi-platform release pipeline**: Tag releases automatically test, verify (`twine check --strict`), and publish Linux (`cp310-abi3` + `cp314t` No-GIL), Windows `x64`, macOS `universal2`, and `sdist` with `SHA256SUMS.txt` to PyPI and GitHub Releases.
+
+### Fixed
+- Widened `Scheduler` test sleep window in `tests/test_v0250.py` for Windows CI timer granularity stability.
+
 ## [0.25.1] - 2026-12-16
 
 ### Changed

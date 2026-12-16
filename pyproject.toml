@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "hutaoapi"
-version = "0.25.1"
+version = "0.25.2"
 description = "An independent Rust-backed HTTP, WebSocket, TLS/HTTP2, and API framework for Python with FastAPI-compatible ergonomics and zero Python runtime dependencies"
 readme = "README.md"
 license = { text = "MIT" }

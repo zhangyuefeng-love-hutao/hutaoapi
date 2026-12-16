@@ -4,6 +4,15 @@
 
 所有值得关注的变更都将记录在本文件中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与语义化版本规范。
 
+## [0.25.2] - 2026-12-16
+
+### Added
+- **macOS `universal2` 全架构预编译轮子**：通过 GitHub Actions 自动化流水线提供单轮同时兼容 Apple Silicon（M1–M4 `arm64`）与 Intel（`x86_64`）的 macOS 预编译包，并新增 `macos-latest` 自动化全量测试。
+- **全平台自动发版流水线**：通过 PyPI Trusted Publishing 与 GitHub Releases 一次性自动发布 Linux（`cp310-abi3` + `cp314t` No-GIL）、Windows `x64`、macOS `universal2` 与源码包 `sdist`（附带 `SHA256SUMS.txt`）。
+
+### Fixed
+- 放宽 `test_v0250.py` 中 `Scheduler` 测试睡眠窗口以消除 Windows CI 定时器粒度抖动。
+
 ## [0.25.1] - 2026-12-16
 
 ### Changed
