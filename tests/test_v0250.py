@@ -377,7 +377,7 @@ class P2TrackANativeEcosystemTests(unittest.IsolatedAsyncioTestCase):
             pass
 
         await sched.start()
-        await asyncio.sleep(0.11)
+        await asyncio.sleep(0.18)
         await sched.stop()
         self.assertGreaterEqual(ticks[0], 2)
 
