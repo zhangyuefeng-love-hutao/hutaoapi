@@ -22,6 +22,7 @@ from pathlib import Path
 
 import hutaoapi
 from hutaoapi import (
+    APIRouter,
     ApiKeyGateway,
     AsyncClient,
     Bulkhead,
@@ -74,6 +75,55 @@ class DocsCopyCurlFixTests(unittest.TestCase):
             self.assertIn('document.execCommand("copy")', html)
             self.assertIn("window.isSecureContext", html)
             self.assertIn("shEsc", html)
+
+
+class AutomaticDocsTests(unittest.TestCase):
+    def test_default_docs_include_router_docstrings_and_chinese_responses(self):
+        app = HutaoAPI()
+        router = APIRouter()
+
+        @router.get("/items/{item_id}")
+        async def get_item(item_id: int):
+            """获取条目
+
+            根据编号返回条目详情。
+            """
+            return {"id": item_id}
+
+        @router.get("/internal", include_in_schema=False)
+        async def internal():
+            return {}
+
+        app.openapi()
+        app.include_router(router, prefix="/api")
+        with TestClient(app) as client:
+            html = client.get("/docs").text
+            self.assertIn('<html lang="zh-CN">', html)
+            self.assertIn('window.__HUTAO_SCHEMA_URL__="/openapi.json"', html)
+            paths = client.get("/openapi.json").json()["paths"]
+
+        self.assertNotIn("/api/internal", paths)
+        operation = paths["/api/items/{item_id}"]["get"]
+        self.assertEqual(operation["summary"], "获取条目")
+        self.assertEqual(operation["description"], "获取条目\n\n根据编号返回条目详情。")
+        self.assertEqual(operation["responses"]["200"]["description"], "请求成功")
+        self.assertEqual(operation["responses"]["422"]["description"], "请求参数校验失败")
+
+    def test_english_default_and_explicit_route_metadata(self):
+        app = HutaoAPI(docs_language="en", docs_url="/reference", openapi_url="/schema.json")
+
+        @app.get("/items", summary="条目列表", description="查询可用条目。")
+        async def list_items():
+            """List items."""
+            return []
+
+        with TestClient(app) as client:
+            self.assertIn('<html lang="en">', client.get("/reference").text)
+            operation = client.get("/schema.json").json()["paths"]["/items"]["get"]
+
+        self.assertEqual(operation["summary"], "条目列表")
+        self.assertEqual(operation["description"], "查询可用条目。")
+        self.assertEqual(operation["responses"]["200"]["description"], "Successful Response")
 
 
 class P0TlsAndStreamingClientTests(unittest.IsolatedAsyncioTestCase):

@@ -4,6 +4,12 @@
 
 所有值得关注的变更都将记录在本文件中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与语义化版本规范。
 
+## [0.25.4] - 2026-12-29
+
+### Changed
+
+- 默认自动提供 `/docs` 和 `/openapi.json`。注册 HTTP 路由后即可查看文档。可以在处理函数的文档字符串首行写中文摘要，后续段落写详细说明，也可通过路由的 `summary=` 和 `description=` 显式指定。内置文案默认简体中文，可用 `HutaoAPI(docs_language="en")` 将默认语言设为英语。
+
 ## [0.25.3] - 2026-12-16
 
 ### Changed

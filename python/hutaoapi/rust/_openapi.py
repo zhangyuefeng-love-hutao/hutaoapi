@@ -75,7 +75,11 @@ def _body_component(components, operation_id, properties, required):
     return {"$ref": _REF.format(model=name)}
 
 
-def build(info, operations):
+def build(info, operations, language="zh-CN"):
+    success_description, validation_description = (
+        ("请求成功", "请求参数校验失败") if language == "zh-CN"
+        else ("Successful Response", "Validation Error")
+    )
     pydantic_schemas, components = _pydantic_schemas(operations)
     paths, security_schemes = {}, {}
     for index, ((method, path), metadata) in enumerate(operations.items()):
@@ -162,7 +166,7 @@ def build(info, operations):
             if required_fields:
                 operation["requestBody"]["required"] = True
 
-        successful = {"description": "Successful Response"}
+        successful = {"description": success_description}
         if status not in (204, 205, 304) and method != "HEAD":
             if streaming:
                 schema = {"type": "string"}
@@ -177,7 +181,7 @@ def build(info, operations):
         for code, definition in extra.items():
             responses[str(code)] = {**responses.get(str(code), {}), **definition}
         if (bodies or form or parameters) and not any(code in responses for code in ("422", "4XX", "default")):
-            responses["422"] = {"description": "Validation Error", "content": {
+            responses["422"] = {"description": validation_description, "content": {
                 "application/json": {"schema": {"$ref": _REF.format(model="HTTPValidationError")}},
             }}
             for name, schema in _VALIDATION_SCHEMAS.items():
@@ -196,7 +200,7 @@ def build(info, operations):
     return result
 
 
-def swagger(title, schema_url):
+def swagger(title, schema_url, language="zh-CN"):
     from ._docs_ui import render_docs_html
 
-    return render_docs_html(title, schema_url)
+    return render_docs_html(title, schema_url, language)

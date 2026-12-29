@@ -15,6 +15,8 @@
 
 ---
 
+默认自动提供 `/docs` 和 `/openapi.json`。注册 HTTP 路由后即可查看文档。可以在处理函数的文档字符串首行写中文摘要，后续段落写详细说明，也可通过路由的 `summary=` 和 `description=` 显式指定。内置文案默认简体中文，可用 `HutaoAPI(docs_language="en")` 将默认语言设为英语。
+
 ## 核心特性
 
 ### 1. 纯 Rust 内核与零 Python 运行时依赖

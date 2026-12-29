@@ -64,7 +64,7 @@ class HutaoAPI:
         openapi_url="/openapi.json", docs_url="/docs", redoc_url=None,
         summary=None, terms_of_service=None, contact=None, license_info=None,
         openapi_tags=None, servers=None, root_path="", default_response_class=None,
-        responses=None, debug=False, redirect_slashes=True,
+        responses=None, debug=False, redirect_slashes=True, docs_language="zh-CN",
         max_body_bytes: int = 1024 * 1024, sync_concurrency: int | None = None,
         io_workers: int | str | None = None, max_in_flight: int | None = None,
         max_upload_bytes: int = 64 * 1024 * 1024,
@@ -142,6 +142,9 @@ class HutaoAPI:
         self.description = description
         self.state = SimpleNamespace()
         self.openapi_url = openapi_url
+        if docs_language not in ("zh-CN", "en"):
+            raise ValueError("docs_language must be 'zh-CN' or 'en'")
+        self._docs_language = docs_language
         self.docs_url = docs_url
         self.redoc_url = redoc_url
         self.root_path = root_path
@@ -594,11 +597,13 @@ class HutaoAPI:
                 doc_path = _PARAMETER.sub(lambda match: "{" + match[1] + "}", path)
                 route_name = name or getattr(handler, "__name__", type(handler).__name__)
                 generated_id = re.sub(r"\W", "_", route_name + doc_path) + "_" + method.lower()
+                route_description = description if description is not None else inspect.getdoc(handler)
+                doc_summary = route_description.splitlines()[0].strip() if route_description else ""
                 self._operations[method, doc_path] = (
                     flat, path_names, status_code, adapter,
                     getattr(effective_response_class, "_openapi_media_type", None),
-                    summary or route_name.replace("_", " ").title(),
-                    description if description is not None else inspect.getdoc(handler),
+                    summary or doc_summary or route_name.replace("_", " ").title(),
+                    route_description,
                     tuple(tags or ()), effective_responses,
                     tuple(_security_requirements([
                         *group, *(value for _, source, value, _ in arguments if source == "dependency")
@@ -911,7 +916,7 @@ class HutaoAPI:
 
         revision, schema = self._schema_cache
         if revision != self._schema_revision:
-            schema = build(self._api_info, self._operations)
+            schema = build(self._api_info, self._operations, self._docs_language)
             self._schema_cache = self._schema_revision, schema
         return schema
 
@@ -931,7 +936,8 @@ class HutaoAPI:
         from ._openapi import swagger
 
         async def docs():
-            return _Document(swagger(self._api_info["title"], prefix + self.openapi_url), "text/html; charset=utf-8")
+            html = swagger(self._api_info["title"], prefix + self.openapi_url, self._docs_language)
+            return _Document(html, "text/html; charset=utf-8")
 
         yield self.openapi_url, schema
         if self.docs_url is not None:

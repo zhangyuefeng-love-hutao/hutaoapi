@@ -2,6 +2,12 @@
 
 > [简体中文（默认）](../../CHANGELOG.md) | **English** | [Home](README.md)
 
+## [0.25.4] - 2026-12-29
+
+### Changed
+
+- HutaoAPI serves `/docs` and `/openapi.json` by default. Registered HTTP routes appear automatically. Use the first line of a handler docstring for its summary and subsequent paragraphs for details, or set `summary=` and `description=` on the route. Built-in text defaults to Simplified Chinese. Set `HutaoAPI(docs_language="en")` to default to English.
+
 ## [0.25.3] - 2026-12-16
 
 ### Changed

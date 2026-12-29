@@ -15,6 +15,8 @@ It ships with **zero Python runtime dependencies**, preserves familiar FastAPI c
 
 ---
 
+HutaoAPI serves `/docs` and `/openapi.json` by default. Registered HTTP routes appear automatically. Use the first line of a handler docstring for its summary and subsequent paragraphs for details, or set `summary=` and `description=` on the route. Built-in text defaults to Simplified Chinese. Set `HutaoAPI(docs_language="en")` to default to English.
+
 ## Core Features
 
 1. **Pure-Rust Kernel & Zero Python Runtime Dependencies**: Single wheel for Linux `x86_64`, Windows `x64`, and macOS `universal2` (Apple Silicon + Intel) with no `fastapi`, `starlette`, `uvicorn`, `httptools`, `python-multipart`, or `pydantic` required. Compiles purely in Rust without a C compiler across CPython `3.10–3.14` (`cp310-abi3`) and experimental Free-Threaded No-GIL (`cp314t`).
